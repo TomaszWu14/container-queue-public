@@ -5,19 +5,19 @@
 #   uv pip compile --universal --python-version 3.12 --generate-hashes [--upgrade] requirements.in -o requirements.txt
 # Test tests/test_dependency_lock.py pilnuje zgodności locka z tym plikiem.
 # Narzędzia testów i lintu (pytest, ruff) → requirements-dev.in — nie trafiają do obrazu.
-fastapi>=0.143.3
-uvicorn[standard]>=0.53.0
-sqlalchemy>=2.1.4
-alembic>=1.20.0
+fastapi>=0.165.1
+uvicorn[standard]>=0.55.0
+sqlalchemy>=2.1.9
+alembic>=1.20.1
 psycopg2-binary>=2.9.13
-pydantic>=2.14.1
-pydantic-settings>=2.16.0
+pydantic>=2.14.4
+pydantic-settings>=2.16.4
 PyJWT>=2.15.1
 # hashowanie haseł: czyste bcrypt (bez passlib — nierozwijany). Format $2b$ jest
 # zgodny wstecz, więc istniejące hasła działają bez migracji danych.
-bcrypt>=5.0.0
-python-multipart>=0.0.32
-httpx>=0.28.1
+bcrypt>=5.1.0
+python-multipart>=0.0.34
+httpx>=0.29.0
 # szablony maili awizacji do spedycji (PL/EN, app/templates/avizo)
 jinja2>=3.1.6
 openpyxl>=3.1.5
@@ -33,7 +33,7 @@ sentry-sdk[fastapi]>=2.72.0
 pdfminer.six>=20260107
 # Faktury (CIPL) → Excel: tabele pozycji z warstwy tekstowej PDF (bez OCR) + cięcie
 # PDF-zestawu na dokumenty (pypdf — czysty Python, bez binarnych zależności)
-pdfplumber>=0.11.10
+pdfplumber>=0.11.11
 pypdf>=6.21.2
 # OCR skanów faktur (binarka tesseract-ocr + pol/eng w obrazie Dockera; render stron
 # robi pypdfium2, który przychodzi z pdfplumber)
@@ -44,5 +44,5 @@ scikit-learn>=1.9.1
 py3dbp>=1.1.2
 tzdata
 # poczekalnia dokumentów: .msg z Outlooka (załączniki) i zdjęcia HEIC z telefonu → PDF (Pillow)
-extract-msg>=0.56.1
-pillow-heif>=1.8.1
+extract-msg>=0.58.3
+pillow-heif>=1.9.0
